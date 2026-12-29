@@ -14,7 +14,7 @@ name: APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'test/**']
     tags: ['v*']
     paths-ignore: ['**/*.md', 'docs/**', 'assets/**', '.github/ISSUE_TEMPLATE/**']
   pull_request:
@@ -85,12 +85,16 @@ jobs:
 
       - name: App
         env:
-          IMAGE_TAG: ${{ needs.detect-image.outputs.image_tag }}
+          IMAGE_TAG: v0.7.6 # the last release of WindySha/WinDroid with an image
         run: |
+          # Only for testing: a second app beside the installed WinDroid, with a name of its own.
+          sed -i 's|translatable="false">WinDroid<|translatable="false">WinDroid Test<|' app/src/main/res/values/strings.xml
+          grep -q '>WinDroid Test<' app/src/main/res/values/strings.xml
           cd app
           ./gradlew --no-daemon assembleRelease \
+            -Pw10m.suffix=.test \
             -Pw10m.pack= \
-            -Pw10m.imageRepo="${{ github.repository }}" \
+            -Pw10m.imageRepo=WindySha/WinDroid \
             -Pw10m.updateRepo="${{ github.repository }}" \
             -Pw10m.imageTag="$IMAGE_TAG"
           APK=$(ls build/outputs/apk/release/*-release.apk)
