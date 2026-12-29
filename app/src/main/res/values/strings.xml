@@ -49,6 +49,8 @@
     <string name="copied">Copied</string>
     <string name="gpu">Draw Start with the GPU</string>
     <string name="gpu_about">Applies from the next start of Windows</string>
+    <string name="fill">Fill the screen</string>
+    <string name="fill_about">Stretches the picture over the black borders; on a long screen everything looks taller</string>
     <string name="turn_off">Turn off</string>
     <string name="turn_off_title">Turn off Windows?</string>
     <string name="turn_on">Start Windows</string>
@@ -101,6 +103,7 @@
     <string name="settings_title">Settings</string>
     <string name="settings_line">%1$s: %2$s</string>
     <string name="settings_system">System</string>
+    <string name="settings_screen">Screen</string>
     <string name="settings_graphics">Graphics</string>
     <string name="switch_on">On</string>
     <string name="switch_off">Off</string>
