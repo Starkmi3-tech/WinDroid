@@ -18,7 +18,7 @@ State of 0.7.6. "Tested" means virtual machines with Android 12 and 16 unless a 
   developer options; the app leads there. Without it WinDroid keeps its processes few, and closes apps in the background sooner.
 - Android 12, and some phones with 13, have no switch for that; it takes a command over adb, which the app shows.
 - The picture is always 1440x2560, the only size that this Windows has pictures for, and is scaled to the screen, with black
-  borders.
+  borders. *Fill the screen* (page *System* of the app's settings) stretches it over them, which changes its proportions.
 
 ## Windows
 
