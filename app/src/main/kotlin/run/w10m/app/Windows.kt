@@ -58,6 +58,11 @@ class Windows(private val context: Context) {
         get() = choices.getBoolean("gpu", false)
         set(on) = choices.edit().putBoolean("gpu", on).apply()
 
+    /** Whether the picture is stretched over the whole screen, without the black borders. Counts at once. */
+    var fill: Boolean
+        get() = choices.getBoolean("fill", false)
+        set(on) = choices.edit().putBoolean("fill", on).apply()
+
     /** Whether there is a choice: the driver is a file of ours on Windows' drive, and not every image has it. */
     fun gpuDriver(): Boolean = File(drive, "Windows/System32/pntd3d.dll").isFile
 

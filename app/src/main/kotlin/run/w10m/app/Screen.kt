@@ -46,9 +46,18 @@ class Screen(context: Context) : SurfaceView(context), SurfaceHolder.Callback {
         }
     }
 
-    /** As large as the parent allows in the shape of the phone's screen. */
+    /** Whether the picture is stretched over all of the parent. Windows has pictures for one shape only, so it cannot draw more instead. */
+    var fill = false
+        set(on) {
+            if (field == on) return
+            field = on
+            requestLayout()
+        }
+
+    /** As large as the parent allows in the shape of the phone's screen, or in the parent's own with [fill]. */
     override fun onMeasure(widthSpec: Int, heightSpec: Int) {
         val (w, h) = MeasureSpec.getSize(widthSpec) to MeasureSpec.getSize(heightSpec)
+        if (fill) return setMeasuredDimension(w, h)
         val scale = minOf(w.toFloat() / Session.WIDTH, h.toFloat() / Session.HEIGHT)
         setMeasuredDimension((Session.WIDTH * scale).roundToInt(), (Session.HEIGHT * scale).roundToInt())
     }

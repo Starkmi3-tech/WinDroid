@@ -136,6 +136,7 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         resumed = true
+        screen.fill = session.windows.fill // the settings may have changed it
         guide.look()
         askForCamera()
         askForNames()

@@ -281,6 +281,8 @@ class SettingsActivity : Activity() {
             heading(R.string.channel, first = true)
             addView(systemState, look.full(12))
             addView(power, look.own(14))
+            heading(R.string.settings_screen)
+            toggle(R.string.fill, R.string.fill_about, session.windows.fill) { session.windows.fill = it }
             graphics = look.column().apply {
                 heading(R.string.settings_graphics)
                 toggle(R.string.gpu, R.string.gpu_about, session.windows.gpu) { session.windows.gpu = it }
