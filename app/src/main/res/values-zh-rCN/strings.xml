@@ -48,6 +48,8 @@
     <string name="copied">已复制</string>
     <string name="gpu">用 GPU 绘制开始屏幕</string>
     <string name="gpu_about">下次启动 Windows 时生效</string>
+    <string name="fill">铺满屏幕</string>
+    <string name="fill_about">拉伸画面以去掉黑边，在较长的屏幕上形状会显得更高</string>
     <string name="turn_off">关机</string>
     <string name="turn_off_title">关闭 Windows？</string>
     <string name="turn_on">启动 Windows</string>
@@ -100,6 +102,7 @@
     <string name="settings_title">设置</string>
     <string name="settings_line">%1$s：%2$s</string>
     <string name="settings_system">系统</string>
+    <string name="settings_screen">屏幕</string>
     <string name="settings_graphics">图形</string>
     <string name="switch_on">开</string>
     <string name="switch_off">关</string>
